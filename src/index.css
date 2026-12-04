@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-base text-ink-hi font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(62, 197, 135, 0.25);
+  }
+
+  /* Scrollbars discretos — padrão de terminal */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #28313d transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #232c37;
+    border-radius: 4px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: #2f3a48;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-family: inherit;
+  }
+
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer components {
+  /* Números financeiros: mono + tabular-nums, alinhamento à direita */
+  .num {
+    @apply font-mono tabular-nums tracking-tight;
+    font-feature-settings: 'tnum';
+  }
+
+  .label {
+    @apply text-2xs font-medium uppercase tracking-[0.08em] text-ink-low;
+  }
+
+  .panel {
+    @apply bg-panel border border-line rounded-md;
+  }
+
+  .panel-title {
+    @apply flex items-center justify-between gap-2 px-3 h-9 border-b border-line-faint shrink-0;
+  }
+
+  .th {
+    @apply text-2xs font-medium uppercase tracking-[0.07em] text-ink-low px-2.5 py-1.5 text-left whitespace-nowrap select-none;
+  }
+
+  .td {
+    @apply px-2.5 py-[7px] text-sm text-ink-hi whitespace-nowrap;
+  }
+
+  .row-hover {
+    @apply hover:bg-panel-raised transition-colors duration-75;
+  }
+
+  .focus-ring {
+    @apply outline-none focus-visible:ring-1 focus-visible:ring-steel-bright/60 focus-visible:border-line-strong;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 h-7 px-2.5 text-xs font-medium
+      rounded-sm border transition-colors duration-100 select-none
+      disabled:opacity-40 disabled:cursor-not-allowed focus-ring;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 h-[18px] px-1.5 rounded-[2px] text-2xs font-semibold tracking-wide;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
