@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 const url = import.meta.env.VITE_SUPABASE_URL;
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
-export const supabase = url && key ? createClient(url, key) : null;
+export const supabase = url && key ? createClient(url, key, { auth: { flowType: 'implicit', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
 export type Role = 'player' | 'school' | 'scout' | 'admin';
 export type Athlete = { id?: string; owner_id?: string; sporting_name: string; birth_date: string; nationality: string; city: string; state: string; height_cm: string | number; weight_kg: string | number; dominant_foot: string; primary_position: string; secondary_positions: string[]; current_club: string; category: string; availability: string; history: string; guardian_consent: boolean; photo_path?: string | null };
 export const blankAthlete: Athlete = { sporting_name: '', birth_date: '', nationality: 'Brasileira', city: '', state: '', height_cm: '', weight_kg: '', dominant_foot: '', primary_position: '', secondary_positions: [], current_club: '', category: '', availability: '', history: '', guardian_consent: false, photo_path: null };
